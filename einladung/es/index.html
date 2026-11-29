@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROSPER – Sigamos juntos</title>
+<meta name="description" content="Te han invitado a PROSPER. Toca para conectaros en la app.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PROSPER">
+<meta property="og:title" content="PROSPER – Sigamos juntos">
+<meta property="og:description" content="Te han invitado a PROSPER. Toca para conectaros en la app.">
+<meta property="og:url" content="https://pilzkopf123.github.io/prosper-datenschutz/einladung/es/">
+<meta property="og:image" content="https://pilzkopf123.github.io/prosper-datenschutz/einladung/vorschau-en.jpg">
+<meta property="og:image:secure_url" content="https://pilzkopf123.github.io/prosper-datenschutz/einladung/vorschau-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="PROSPER">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PROSPER – Sigamos juntos">
+<meta name="twitter:description" content="Te han invitado a PROSPER. Toca para conectaros en la app.">
+<meta name="twitter:image" content="https://pilzkopf123.github.io/prosper-datenschutz/einladung/vorschau-en.jpg">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--bg:#0B0B0D;--card:#17181C;--line:#2C2E36;--text:#F2F2F4;--muted:#A6A8B2;--gold:#F2B520}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+.hero{width:100%;height:auto;border-radius:18px;display:block;border:1px solid var(--line)}
+h1{font-size:1.6rem;line-height:1.2;margin:20px 0 6px}
+.lead{color:var(--muted);margin:0 0 18px}
+.code{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.code small{display:block;color:var(--muted);font-size:.85rem}
+.code b{font-size:1.6rem;letter-spacing:2px}
+.copy{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:8px 12px;font:inherit;font-size:.9rem}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:26px;padding:14px 18px;margin:10px 0}
+.open{background:linear-gradient(180deg,#FFE48A,var(--gold));color:#2A1E00;box-shadow:0 3px 0 #9A6A00}
+.store{border:1px solid var(--line);color:var(--text);background:var(--card)}
+.hint{color:var(--muted);font-size:.92rem;text-align:center;margin-top:14px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<img class="hero" src="../vorschau-en.jpg" alt="PROSPER" width="1024" height="500">
+<h1>¡Te han invitado!</h1>
+<p class="lead">Con PROSPER mantenéis juntos vuestros hábitos.</p>
+<div class="code hide" id="codebox"><div><small>Código de amigo</small><b id="code"></b></div><button class="copy" id="copy" type="button">Copiar código</button></div>
+<a class="btn open hide" id="open" href="#">Abrir en PROSPER</a>
+<a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.pilzkopf.prosper">Descargar en Google Play</a>
+<p class="hint" id="hint">¿Ya tienes PROSPER? Se abrirá la app y quedaréis conectados.</p>
+</main>
+<script>
+(function () {
+  var raw = new URLSearchParams(location.search).get('c') || '';
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  var store = 'https://play.google.com/store/apps/details?id=com.pilzkopf.prosper' + (code.length === 8 ? '&referrer=' + encodeURIComponent('code=' + code) : '');
+  document.getElementById('store').href = store;
+  var android = /Android/i.test(navigator.userAgent);
+  if (code.length === 8) {
+    document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+    document.getElementById('codebox').classList.remove('hide');
+    document.getElementById('copy').onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function () { b.textContent = "Copiado"; }).catch(function () {});
+    };
+  }
+  if (!android) {
+    document.getElementById('hint').textContent = "PROSPER está disponible para Android. Tras instalarla, introduce el código en «Amigos».";
+    return;
+  }
+  // Android: PROSPER öffnen (alte App-Stände zeigen die Freunde-Seite, neue tragen den Code ein); ohne App führt der Rückfall zum Play Store.
+  var target = 'open-notify?target=friends' + (code.length === 8 ? '&invite=' + code : '');
+  var intent = 'intent://' + target + '#Intent;scheme=prosper;package=com.pilzkopf.prosper;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+  var open = document.getElementById('open');
+  open.href = intent;
+  open.classList.remove('hide');
+  setTimeout(function () { location.href = intent; }, 250);
+})();
+</script>
+</body>
+</html>
