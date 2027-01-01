@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROSPER – Diventa re della tua vita</title>
+<meta name="description" content="Trasforma le tue abitudini in un gioco. Gratis e senza pubblicità.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PROSPER">
+<meta property="og:title" content="PROSPER – Diventa re della tua vita">
+<meta property="og:description" content="Trasforma le tue abitudini in un gioco. Gratis e senza pubblicità.">
+<meta property="og:url" content="https://prosper-habits.github.io/app/it/">
+<meta property="og:image" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
+<meta property="og:image:secure_url" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="PROSPER">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PROSPER – Diventa re della tua vita">
+<meta name="twitter:description" content="Trasforma le tue abitudini in un gioco. Gratis e senza pubblicità.">
+<meta name="twitter:image" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
+<meta name="theme-color" content="#FFD21F">
+<link rel="icon" href="../../einladung/icon.png">
+<style>
+@font-face{font-family:Londrina;font-weight:900;font-display:swap;src:url(../../einladung/londrina-solid-900.ttf)}
+:root{--ink:#180C28;--paper:#FFFBEF;--line:#DDE7F2;--quiet:#4A4066}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(#FFD21F 0 150px,var(--ink) 150px 153px,transparent 153px),repeating-linear-gradient(var(--paper) 0 33px,var(--line) 33px 34px)}
+main{max-width:520px;margin:0 auto;padding:20px 16px 44px}
+.hero{width:100%;height:auto;display:block;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);transform:rotate(-.6deg)}
+h1,.btn,.code b,.copy{font-family:Londrina,Impact,sans-serif;font-weight:900}
+h1{font-size:2.3rem;line-height:1.05;margin:28px 0 8px}
+.lead{color:var(--quiet);margin:0 0 20px}
+.code{background:#FFE86B;border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;transform:rotate(.5deg)}
+.code small{display:block;font-size:.9rem;font-weight:600}
+.code b{font-size:2rem;letter-spacing:2px;line-height:1.1}
+.copy{background:#fff;border:2.6px solid var(--ink);color:var(--ink);padding:8px 12px;font-size:1.05rem}
+.btn{display:block;text-align:center;text-decoration:none;font-size:1.5rem;line-height:1.1;border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);padding:16px 18px;margin:14px 0;color:var(--ink)}
+.btn:active,.copy:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--ink)}
+.open{background:#22A652;color:#fff;text-shadow:0 0 1px var(--ink),1.6px 1.6px 0 var(--ink),-1.2px -1.2px 0 var(--ink),1.2px -1.2px 0 var(--ink),-1.2px 1.2px 0 var(--ink)}
+.store{background:#fff}
+.hint{color:var(--quiet);font-size:.98rem;text-align:center;margin-top:18px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<img class="hero" src="../../einladung/banner-en.jpg" alt="PROSPER" width="1024" height="500">
+<h1>Diventa re della tua vita!</h1>
+<p class="lead">PROSPER trasforma le tue abitudini in un gioco, gratis e senza pubblicità.</p>
+<div class="code hide" id="codebox"><div><small>Codice amico</small><b id="code"></b></div><button class="copy" id="copy" type="button">Copia codice</button></div>
+<a class="btn open hide" id="open" href="#">Apri in PROSPER</a>
+<a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.pilzkopf.prosper">Scarica su Google Play</a>
+<p class="hint" id="hint">Hai già PROSPER? L’app si apre.</p>
+</main>
+<script>
+(function () {
+  var raw = new URLSearchParams(location.search).get('c') || '';
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  var store = 'https://play.google.com/store/apps/details?id=com.pilzkopf.prosper' + (code.length === 8 ? '&referrer=' + encodeURIComponent('code=' + code) : '');
+  document.getElementById('store').href = store;
+  var android = /Android/i.test(navigator.userAgent);
+  if (code.length === 8) {
+    document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+    document.getElementById('codebox').classList.remove('hide');
+    document.getElementById('copy').onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function () { b.textContent = "Copiato"; }).catch(function () {});
+    };
+  }
+  if (!android) {
+    document.getElementById('hint').textContent = "PROSPER è disponibile per Android.";
+    return;
+  }
+  // Android: PROSPER öffnen (alte App-Stände zeigen die Freunde-Seite, neue tragen den Code ein); ohne App führt der Rückfall zum Play Store.
+  var target = 'open-notify?target=today' + (code.length === 8 ? '&invite=' + code : '');
+  var intent = 'intent://' + target + '#Intent;scheme=prosper;package=com.pilzkopf.prosper;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+  var open = document.getElementById('open');
+  open.href = intent;
+  open.classList.remove('hide');
+  setTimeout(function () { location.href = intent; }, 250);
+})();
+</script>
+</body>
+</html>

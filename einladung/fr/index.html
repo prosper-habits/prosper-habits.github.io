@@ -10,8 +10,8 @@
 <meta property="og:title" content="PROSPER – Tenons bon ensemble">
 <meta property="og:description" content="Tu es invité sur PROSPER. Touche pour vous connecter dans l’app.">
 <meta property="og:url" content="https://prosper-habits.github.io/einladung/fr/">
-<meta property="og:image" content="https://prosper-habits.github.io/einladung/vorschau-en.jpg">
-<meta property="og:image:secure_url" content="https://prosper-habits.github.io/einladung/vorschau-en.jpg">
+<meta property="og:image" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
+<meta property="og:image:secure_url" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
@@ -19,31 +19,34 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PROSPER – Tenons bon ensemble">
 <meta name="twitter:description" content="Tu es invité sur PROSPER. Touche pour vous connecter dans l’app.">
-<meta name="twitter:image" content="https://prosper-habits.github.io/einladung/vorschau-en.jpg">
-<meta name="theme-color" content="#0B0B0D">
-<link rel="icon" href="../icon.png">
+<meta name="twitter:image" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
+<meta name="theme-color" content="#FFD21F">
+<link rel="icon" href="../../einladung/icon.png">
 <style>
-:root{--bg:#0B0B0D;--card:#17181C;--line:#2C2E36;--text:#F2F2F4;--muted:#A6A8B2;--gold:#F2B520}
+@font-face{font-family:Londrina;font-weight:900;font-display:swap;src:url(../../einladung/londrina-solid-900.ttf)}
+:root{--ink:#180C28;--paper:#FFFBEF;--line:#DDE7F2;--quiet:#4A4066}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
-.hero{width:100%;height:auto;border-radius:18px;display:block;border:1px solid var(--line)}
-h1{font-size:1.6rem;line-height:1.2;margin:20px 0 6px}
-.lead{color:var(--muted);margin:0 0 18px}
-.code{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.code small{display:block;color:var(--muted);font-size:.85rem}
-.code b{font-size:1.6rem;letter-spacing:2px}
-.copy{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:8px 12px;font:inherit;font-size:.9rem}
-.btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:26px;padding:14px 18px;margin:10px 0}
-.open{background:linear-gradient(180deg,#FFE48A,var(--gold));color:#2A1E00;box-shadow:0 3px 0 #9A6A00}
-.store{border:1px solid var(--line);color:var(--text);background:var(--card)}
-.hint{color:var(--muted);font-size:.92rem;text-align:center;margin-top:14px}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(#FFD21F 0 150px,var(--ink) 150px 153px,transparent 153px),repeating-linear-gradient(var(--paper) 0 33px,var(--line) 33px 34px)}
+main{max-width:520px;margin:0 auto;padding:20px 16px 44px}
+.hero{width:100%;height:auto;display:block;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);transform:rotate(-.6deg)}
+h1,.btn,.code b,.copy{font-family:Londrina,Impact,sans-serif;font-weight:900}
+h1{font-size:2.3rem;line-height:1.05;margin:28px 0 8px}
+.lead{color:var(--quiet);margin:0 0 20px}
+.code{background:#FFE86B;border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;transform:rotate(.5deg)}
+.code small{display:block;font-size:.9rem;font-weight:600}
+.code b{font-size:2rem;letter-spacing:2px;line-height:1.1}
+.copy{background:#fff;border:2.6px solid var(--ink);color:var(--ink);padding:8px 12px;font-size:1.05rem}
+.btn{display:block;text-align:center;text-decoration:none;font-size:1.5rem;line-height:1.1;border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);padding:16px 18px;margin:14px 0;color:var(--ink)}
+.btn:active,.copy:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--ink)}
+.open{background:#22A652;color:#fff;text-shadow:0 0 1px var(--ink),1.6px 1.6px 0 var(--ink),-1.2px -1.2px 0 var(--ink),1.2px -1.2px 0 var(--ink),-1.2px 1.2px 0 var(--ink)}
+.store{background:#fff}
+.hint{color:var(--quiet);font-size:.98rem;text-align:center;margin-top:18px}
 .hide{display:none}
 </style>
 </head>
 <body>
 <main>
-<img class="hero" src="../vorschau-en.jpg" alt="PROSPER" width="1024" height="500">
+<img class="hero" src="../../einladung/banner-en.jpg" alt="PROSPER" width="1024" height="500">
 <h1>Tu es invité !</h1>
 <p class="lead">Avec PROSPER, vous tenez vos habitudes ensemble.</p>
 <div class="code hide" id="codebox"><div><small>Code ami</small><b id="code"></b></div><button class="copy" id="copy" type="button">Copier le code</button></div>
