@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROSPER – Tenons bon ensemble</title>
-<meta name="description" content="Tu es invité sur PROSPER. Touche pour vous connecter dans l’app.">
+<title>PROSPER – Deviens le personnage principal de ta vie</title>
+<meta name="description" content="Tu es invité. Touche, et vous êtes tout de suite connectés dans PROSPER.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PROSPER">
-<meta property="og:title" content="PROSPER – Tenons bon ensemble">
-<meta property="og:description" content="Tu es invité sur PROSPER. Touche pour vous connecter dans l’app.">
+<meta property="og:title" content="PROSPER – Deviens le personnage principal de ta vie">
+<meta property="og:description" content="Tu es invité. Touche, et vous êtes tout de suite connectés dans PROSPER.">
 <meta property="og:url" content="https://prosper-habits.github.io/einladung/fr/">
-<meta property="og:image" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
-<meta property="og:image:secure_url" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
+<meta property="og:image" content="https://prosper-habits.github.io/einladung/link-fr.jpg">
+<meta property="og:image:secure_url" content="https://prosper-habits.github.io/einladung/link-fr.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta property="og:image:alt" content="PROSPER">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PROSPER – Tenons bon ensemble">
-<meta name="twitter:description" content="Tu es invité sur PROSPER. Touche pour vous connecter dans l’app.">
-<meta name="twitter:image" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
+<meta name="twitter:title" content="PROSPER – Deviens le personnage principal de ta vie">
+<meta name="twitter:description" content="Tu es invité. Touche, et vous êtes tout de suite connectés dans PROSPER.">
+<meta name="twitter:image" content="https://prosper-habits.github.io/einladung/link-fr.jpg">
 <meta name="theme-color" content="#FFD21F">
 <link rel="icon" href="../../einladung/icon.png">
 <style>
@@ -46,13 +46,13 @@ h1{font-size:2.3rem;line-height:1.05;margin:28px 0 8px}
 </head>
 <body>
 <main>
-<img class="hero" src="../../einladung/banner-en.jpg" alt="PROSPER" width="1024" height="500">
+<img class="hero" src="../../einladung/link-fr.jpg" alt="PROSPER" width="1024" height="500">
 <h1>Tu es invité !</h1>
 <p class="lead">Avec PROSPER, vous tenez vos habitudes ensemble.</p>
 <div class="code hide" id="codebox"><div><small>Code ami</small><b id="code"></b></div><button class="copy" id="copy" type="button">Copier le code</button></div>
 <a class="btn open hide" id="open" href="#">Ouvrir dans PROSPER</a>
 <a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.pilzkopf.prosper">Télécharger sur Google Play</a>
-<p class="hint" id="hint">Tu as déjà PROSPER ? L’app s’ouvre et vous êtes connectés.</p>
+<p class="hint" id="hint">Télécharge PROSPER avec ce bouton et vous êtes connectés dès le départ.</p>
 </main>
 <script>
 (function () {
@@ -61,7 +61,8 @@ h1{font-size:2.3rem;line-height:1.05;margin:28px 0 8px}
   var store = 'https://play.google.com/store/apps/details?id=com.pilzkopf.prosper' + (code.length === 8 ? '&referrer=' + encodeURIComponent('code=' + code) : '');
   document.getElementById('store').href = store;
   var android = /Android/i.test(navigator.userAgent);
-  if (code.length === 8) {
+  if (code.length === 8) document.getElementById('hint').textContent = "Télécharge PROSPER avec ce bouton et vous êtes connectés dès le départ.";
+  if (code.length === 8 && true) {
     document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
     document.getElementById('codebox').classList.remove('hide');
     document.getElementById('copy').onclick = function () {
@@ -70,7 +71,7 @@ h1{font-size:2.3rem;line-height:1.05;margin:28px 0 8px}
     };
   }
   if (!android) {
-    document.getElementById('hint').textContent = "PROSPER est disponible sur Android. Après l’installation, saisis le code dans « Amis ».";
+    document.getElementById('hint').textContent = "PROSPER est disponible sur Android. Ouvre le lien là-bas et vous êtes tout de suite connectés.";
     return;
   }
   // Android: PROSPER öffnen (alte App-Stände zeigen die Freunde-Seite, neue tragen den Code ein); ohne App führt der Rückfall zum Play Store.

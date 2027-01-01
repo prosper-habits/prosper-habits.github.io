@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROSPER – Sé el rey de tu vida</title>
+<title>PROSPER – Sé protagonista de tu vida</title>
 <meta name="description" content="Convierte tus hábitos en un juego. Gratis y sin anuncios.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PROSPER">
-<meta property="og:title" content="PROSPER – Sé el rey de tu vida">
+<meta property="og:title" content="PROSPER – Sé protagonista de tu vida">
 <meta property="og:description" content="Convierte tus hábitos en un juego. Gratis y sin anuncios.">
 <meta property="og:url" content="https://prosper-habits.github.io/app/es/">
-<meta property="og:image" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
-<meta property="og:image:secure_url" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
+<meta property="og:image" content="https://prosper-habits.github.io/einladung/link-es.jpg">
+<meta property="og:image:secure_url" content="https://prosper-habits.github.io/einladung/link-es.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta property="og:image:alt" content="PROSPER">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PROSPER – Sé el rey de tu vida">
+<meta name="twitter:title" content="PROSPER – Sé protagonista de tu vida">
 <meta name="twitter:description" content="Convierte tus hábitos en un juego. Gratis y sin anuncios.">
-<meta name="twitter:image" content="https://prosper-habits.github.io/einladung/banner-en.jpg">
+<meta name="twitter:image" content="https://prosper-habits.github.io/einladung/link-es.jpg">
 <meta name="theme-color" content="#FFD21F">
 <link rel="icon" href="../../einladung/icon.png">
 <style>
@@ -46,8 +46,8 @@ h1{font-size:2.3rem;line-height:1.05;margin:28px 0 8px}
 </head>
 <body>
 <main>
-<img class="hero" src="../../einladung/banner-en.jpg" alt="PROSPER" width="1024" height="500">
-<h1>¡Sé el rey de tu vida!</h1>
+<img class="hero" src="../../einladung/link-es.jpg" alt="PROSPER" width="1024" height="500">
+<h1>¡Sé protagonista de tu vida!</h1>
 <p class="lead">PROSPER convierte tus hábitos en un juego, gratis y sin anuncios.</p>
 <div class="code hide" id="codebox"><div><small>Código de amigo</small><b id="code"></b></div><button class="copy" id="copy" type="button">Copiar código</button></div>
 <a class="btn open hide" id="open" href="#">Abrir en PROSPER</a>
@@ -61,7 +61,8 @@ h1{font-size:2.3rem;line-height:1.05;margin:28px 0 8px}
   var store = 'https://play.google.com/store/apps/details?id=com.pilzkopf.prosper' + (code.length === 8 ? '&referrer=' + encodeURIComponent('code=' + code) : '');
   document.getElementById('store').href = store;
   var android = /Android/i.test(navigator.userAgent);
-  if (code.length === 8) {
+  if (code.length === 8) document.getElementById('hint').textContent = "Descarga PROSPER con este botón y quedaréis conectados nada más empezar.";
+  if (code.length === 8 && false) {
     document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
     document.getElementById('codebox').classList.remove('hide');
     document.getElementById('copy').onclick = function () {
